@@ -3,7 +3,7 @@ import { auth } from "@/shared/auth";
 
 const PUBLIC_PATHS = ["/login", "/terms", "/privacy"];
 
-export default auth((req) => {
+export const proxy = auth((req) => {
   const { pathname } = req.nextUrl;
   const isPublic =
     PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`)) ||
